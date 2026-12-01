@@ -116,7 +116,11 @@ function drawStamp(c,x){
   let dy=0;
   if(showT&&recording)dy=label(c,x,fs,mmss(elapsed()),'#ffffff',false,true,0);
   const t=stamp();
-  if(t)label(c,x,fs,t,'#ffd400',pos===0||pos===2,pos>=2,pos===3?dy:0);
+  if(t){
+    const dfs=pos===0?fs+1:fs; // 왼쪽 하단 날짜·시간 글씨 1포인트 크게
+    x.font=`700 ${dfs}px "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
+    label(c,x,dfs,t,'#ffd400',pos===0||pos===2,pos>=2,pos===3?dy:0);
+  }
 }
 function loop(){
   if(vid.videoWidth&&$('cam').style.display!=='none'){
